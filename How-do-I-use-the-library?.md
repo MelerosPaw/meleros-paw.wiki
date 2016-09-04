@@ -9,4 +9,4 @@ To specify paths to files, you can use a _String_ or a _Path_ object. What's the
 - When calling creation methods, such as saving, importing or duplicating a file, middle folders will be created automatically.
 - You'll get much more precise log information and, what's best, human-readable!
 
-See _How to _Path class_.
+See _How to use Path class_.
