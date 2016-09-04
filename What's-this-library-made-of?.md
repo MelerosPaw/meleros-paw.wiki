@@ -12,7 +12,7 @@ An object representation of a path. To create one you must call `builder.storage
 - `STORAGE_PREDEFINED_PUBLIC_EXTERNAL`
 - `STORAGE_PREDEFINED_PRIVATE_EXTERNAL`
 
-    When using `STORAGE_PREDEFINED_PUBLIC_EXTERNAL` or `STORAGE_PREDEFINED_PRIVATE_EXTERNAL` you'll be using Android predefined folders. They're intended to keep the things that you want to save ordered according to Android. To tell MemoryUtils the name of the predefined directory you have to pass to method `build.storageDirectory()` any of the following type constants too:
+When using `STORAGE_PREDEFINED_PUBLIC_EXTERNAL` or `STORAGE_PREDEFINED_PRIVATE_EXTERNAL` you'll be using Android predefined folders. They're intended to keep the things that you want to save ordered according to Android. To tell MemoryUtils the name of the predefined directory you have to pass to method `build.storageDirectory()` any of the following type constants too:
 
 - `TYPE_ALARMS`
 - `TYPE_DCIM`
