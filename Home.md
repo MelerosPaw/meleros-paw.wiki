@@ -45,8 +45,8 @@ To specify paths to files, you can use a _String_ or a _Path_ object. What's the
 - When calling creation methods, such as saving, importing or duplicating a file, middle folders will be created automatically.
 - You'll get much more precise log information and, what's best, human-readable!
 
-## How to use Path class
-An ordinary path consists of three parts: storage directory, middle folders and file name. In path _file:///data/data/my.aplication.package/files/myOwnFolder/myOwnFolderB/myFile.txt_:
+## How to use the _Path_ class
+An ordinary path consists of three parts: **storage directory**, **middle folders** and **file**. For example, in path _file:///data/data/my.aplication.package/files/myOwnFolder/myOwnFolderB/myFile.txt_:
 
 - _file:///data/data/my.aplication.package/files_ is the **storage directory**.
 - _/myFolder/myFolderB_ are the **middle folders**.
@@ -101,7 +101,7 @@ You can save an object, a text, a `byte[]` or the values in a _SharedPreferences
        // Object has been saved
     }
 
-This snippet saves `myCustomObject` to _storage/sdcard/mySavedObjects/myCustomObject`. It will check whether folder `mySavedObjects` exists and create it for you if it doesn't. The `result.getResult()` will return a _File_ object pointing to the file stored in the device. You actually don't need to keep it in order to retrieve it, since methods to do so use a _Path_ and you already have the _Path_ object that points to the file.
+This snippet saves `myCustomObject` to _storage/sdcard/mySavedObjects/myCustomObject_. It will check whether folder `mySavedObjects` exists and create it for you if it doesn't. The `result.getResult()` will return a _File_ object pointing to the file stored in the device. You actually don't need to keep it in order to retrieve it, since methods to do so use a _Path_ and you already have the _Path_ object that points to the file.
 
 (To save a _File_, given that the _File_ already exists somewhere, use `MemoryUtils.duplicateFile()` method.)
 
@@ -114,7 +114,7 @@ You can retrieve any file previously saved or already existing in an Android dev
     }
 
 ### Importing
-You can import files from the assets folder. This way you can import an image in the form of a Bitmap; another file in the form of a File; or even a database file.
+You can import files from the assets folder. This way you can import an image in the form of a _Bitmap_; another file in the form of a _File_; or even a database file.
 
 #### Import a file from assets
 Let's import a simple mp3 file from assets to our SD card:
@@ -151,24 +151,24 @@ If you need to know more, every public method in this library has its own javado
 - **MemoryUtils:** is just a set of static methods to perform operations with files. You can read the full list above. Almost every operation needs one or two _Path_ objects, depending on the method, and return a _Result_ object. Others return simple booleans.
 - **Path:** an object representation of a path. To create one you must call `builder.storageDirectory()` passing one of the following storage constants depending on the place in memory that you want to use:
 
-    - STORAGE_PRIVATE_INTERNAL
-    - STORAGE_PRIVATE_EXTERNAL
-    - STORAGE_PUBLIC_EXTERNAL.
-    - STORAGE_PREDEFINED_PUBLIC_EXTERNAL
-    - STORAGE_PREDEFINED_PRIVATE_EXTERNAL
+    - `STORAGE_PRIVATE_INTERNAL`
+    - `STORAGE_PRIVATE_EXTERNAL`
+    - `STORAGE_PUBLIC_EXTERNAL`
+    - `STORAGE_PREDEFINED_PUBLIC_EXTERNAL`
+    - `STORAGE_PREDEFINED_PRIVATE_EXTERNAL`
 
     When using `STORAGE_PREDEFINED_PUBLIC_EXTERNAL` or `STORAGE_PREDEFINED_PRIVATE_EXTERNAL` you'll be using Android predefined folders. They're intended to keep the things that you want to save ordered according to Android. To tell MemoryUtils the name of the predefined directory you have to pass to method `build.storageDirectory()` any of the following type constants too:
 
-    - TYPE_ALARMS
-    - TYPE_DCIM
-    - TYPE_DOCUMENTS
-    - TYPE_DOWNLOADS
-    - TYPE_MOVIES
-    - TYPE_MUSIC
-    - TYPE_NOTIFICATIONS
-    - TYPE_PICTURES
-    - TYPE_PODCASTS 
-    - TYPE_RINGTONES
+    - `TYPE_ALARMS`
+    - `TYPE_DCIM`
+    - `TYPE_DOCUMENTS`
+    - `TYPE_DOWNLOADS`
+    - `TYPE_MOVIES`
+    - `TYPE_MUSIC`
+    - `TYPE_NOTIFICATIONS`
+    - `TYPE_PICTURES`
+    - `TYPE_PODCASTS`
+    - `TYPE_RINGTONES`
 
     For example:
 
@@ -176,28 +176,28 @@ If you need to know more, every public method in this library has its own javado
             .storageDirectory(Path.STORAGE_PREDEFINED_PRIVATE_EXTERNAL, Path.TYPE_MUSIC)
         […]
 
-    - **Path.Builder:** a class that will create the Path object that you need that lets you specify the base directory (internal/external private/public memory), the middle folders and the file name. It will call Android methods necessary to get the paths for you, so you don't have to remember them. These are the following:
+    - **Path.Builder:** a class that will create the _Path_ object that you need. It lets you specify the storage directory (internal/external private/public memory), the middle folders and the file name. It will call Android methods necessary to get the paths for you, so you don't have to remember them. These are the following:
 
-        - STORAGE_PRIVATE_INTERNAL  
+        - For  **private internal** directory:  
         `context.getFilesDir());`
 
-        - STORAGE_PRIVATE_EXTERNAL  
+        - For **private external** directory:  
         `context.getExternalFilesDir(null).getPath();`
 
-        - STORAGE_PUBLIC_EXTERNAL  
+        - For **public external** directory:  
         `Environment.getExternalStoragePublicDirectory(Environment.SOME_CONSTANT).getPath();`
 
-        - STORAGE_PREDEFINED_PUBLIC_EXTERNAL  
+        - For **predefined public external** directory:  
         `Environment.getExternalStoragePublicDirectory(Environment.SOME_CONSTANT).getPath();`
 
-        - STORAGE_PREDEFINED_PRIVATE_EXTERNAL
+        - For **predefined private external** directory:  
         `context.getExternalFilesDir(Environment.SOME_CONSTANT).getPath();`
 
-For assets directory:  
-`context.getAssets().open(fileName);`
+        - For **assets** directory:  
+        `context.getAssets().open(fileName);`
 
-For database directory:  
-`context.getDatabasePath(databaseName).getPath();`
+        - For **database** directory:  
+        `context.getDatabasePath(databaseName).getPath();`
 
 - **Result<T>:** most of methods in MemoryUtils returns a _Result_ object. It's mereley an information container. It consists of a boolean that indicates if the operation was successful, the object resulting from the operation and the reason of the failure in case the operation was not successful. For example, if you want to retrieve an object from a file, calling `result.isSuccessful()` will tell you if the operation was successful; calling `result.getResult()` will get you the object retrieved; and calling `result.getMessage()` will get you the error message in case the method resulted in failure. 
 
